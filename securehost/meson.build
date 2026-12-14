@@ -1,0 +1,11 @@
+executable('LsdSecureHost',
+  'main.cpp', 'secure_desktop.cpp', 'consent_ui.cpp', 'ui_resources.cpp',
+  'desktop_monitor.cpp', 'tamper_guard.cpp', 'handle_scanner.cpp', 'audit_watch.cpp',
+  dependencies : [common_dep, syslib['user32'], syslib['gdi32'], syslib['comctl32'],
+                  syslib['shell32'], syslib['bcrypt'], syslib['d2d1'], syslib['dwrite'],
+                  syslib['ole32'], cpp.find_library('windowscodecs'),
+                  syslib['winmm'], syslib['wtsapi32'], syslib['wevtapi'],
+                  syslib['advapi32']],
+  link_args : gui_manifest_args,
+  win_subsystem : 'windows',
+  install : true)
